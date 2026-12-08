@@ -1,0 +1,50 @@
+name: Generate contribution gravity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gravity.yml
+  schedule:
+    - cron: '43 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-gravity
+  cancel-in-progress: true
+
+jobs:
+  gravity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Light theme
+        uses: flycran/github-gravity@v3
+        with:
+          username: wanikua
+          text: Mirabase
+          css: true
+          text-color: '#1f2328'
+          output-path: dist/gravity-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Dark theme
+        uses: flycran/github-gravity@v3
+        with:
+          username: wanikua
+          text: Mirabase
+          css: true
+          text-color: '#e6edf3'
+          output-path: dist/gravity-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish to the gravity branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gravity
+          force_orphan: true
+          keep_files: false
