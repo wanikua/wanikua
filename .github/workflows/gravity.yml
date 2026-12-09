@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/gravity.yml
       - assets/fonts/**
+      - scripts/loop_gravity.py
   schedule:
     - cron: '43 1 * * *'
   workflow_dispatch:
@@ -48,6 +49,9 @@ jobs:
           text-color: '#e6edf3'
           output-path: dist/gravity-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Loop the animation
+        run: python3 scripts/loop_gravity.py dist/gravity-light.svg dist/gravity-dark.svg
 
       - name: Publish to the gravity branch
         uses: peaceiris/actions-gh-pages@v4
