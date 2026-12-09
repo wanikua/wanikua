@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/gravity.yml
+      - assets/fonts/**
   schedule:
     - cron: '43 1 * * *'
   workflow_dispatch:
@@ -20,11 +21,16 @@ jobs:
   gravity:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Light theme
         uses: flycran/github-gravity@v3
         with:
           username: wanikua
-          text: Mirabase
+          text: MIRABASE
+          font-path: assets/fonts/Silkscreen-Bold.ttf
+          font-size: 40
+          shape: square
           css: true
           text-color: '#1f2328'
           output-path: dist/gravity-light.svg
@@ -34,7 +40,10 @@ jobs:
         uses: flycran/github-gravity@v3
         with:
           username: wanikua
-          text: Mirabase
+          text: MIRABASE
+          font-path: assets/fonts/Silkscreen-Bold.ttf
+          font-size: 40
+          shape: square
           css: true
           text-color: '#e6edf3'
           output-path: dist/gravity-dark.svg
